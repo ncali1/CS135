@@ -28,7 +28,7 @@
 ;; Type signature: (nth integer list) -> element from list
 (define (nth n lst)
  (cond((null? lst) 'ERROR_EMPTY_LIST)
-      ((eq? n 0)(car lst))
+      ((= n 0)(car lst)) ;; = compares numbers; eq? is identity
       (else (nth (- n 1)(cdr lst)))
       ))
      

@@ -51,7 +51,7 @@
 
 (define (composeHelper RO RI)
   (cond ((null? RO)'())
-        ((eq?  (cadar RI) (caar RO)) (cons (list (caar RI) (cadar RO)) (composeHelper (cdr RO) RI)))
+        ((equal? (cadar RI) (caar RO)) (cons (list (caar RI) (cadar RO)) (composeHelper (cdr RO) RI)))
         (else (composeHelper (cdr RO) RI))))
          
 
@@ -133,7 +133,9 @@
 ;;
 ;; Type Signature: (transitive? relation) -> boolean
 (define (transitive? R)
-  (set-equal? R(compose R R)))
+  ;; R is transitive iff R o R is a SUBSET of R. (Requiring equality is too
+  ;; strict: ((1 2) (2 3) (1 3)) is transitive but R o R is just ((1 3)).)
+  (subset? (compose R R) R))
 
 
 

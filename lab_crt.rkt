@@ -68,9 +68,11 @@
 ;;
 ;; Type Signature: (euclid-gcd int int) -> int 
 (define (euclid-gcd a b)
-  (cond ((eq? 0 a) 0)
-         ((eq? 0 b) a)
-          (else (euclid-gcd b (modulo a b)))))
+  ;; gcd(a, 0) = a. (There was also a case returning 0 whenever a = 0,
+  ;; which is wrong: gcd(0, 5) = 5.)
+  (if (= b 0)
+      a
+      (euclid-gcd b (modulo a b))))
 
 
 ;; Now you technically have two functions which compute gcd,
@@ -130,7 +132,9 @@
 
 ;; Type Signature: (mul-inv int int) -> int
 (define (mul-inv a b)
-  (car (cdr(euclid-gcd a b))))
+  ;; pulverize returns (g s t) with s*a + t*b = g = 1, so s is the inverse.
+  ;; (This called euclid-gcd, which only returns a number.)
+  (cadr (pulverize a b)))
    
 
 
@@ -194,7 +198,9 @@
 ;; (CRT '((1 2) (4 8) (8 9))) -> -1
 ;;
 ;; Type Signature: (CRT cong-sys) -> int
-"(define (CRT cong-sys)
-  (if(CRT-exits? cong-sys)
-     (modulo (CRT-helper cong-sys(m cong-sys))(m cong-sys))
-     -1))"
+;; (This was left inside a string, with a typo in CRT-exists?, so CRT was
+;;  never defined.)
+(define (CRT cong-sys)
+  (if (CRT-exists? cong-sys)
+      (modulo (CRT-helper cong-sys (m cong-sys)) (m cong-sys))
+      -1))

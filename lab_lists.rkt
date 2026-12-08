@@ -78,7 +78,7 @@
 
 ;; Type signature: (last-name '(string string)) -> string
 (define (last-name name)
-  (cdr name))
+  (car (cdr name))) ;; cdr alone returns the list ("Bhatt"), not the string
 
 
 
